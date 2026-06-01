@@ -6,8 +6,10 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import AuthGuard from '@/components/AuthGuard';
 import { formatRupiah, getCart, saveCart, cartTotal, CartItem } from '@/lib/helpers';
+import { useToast } from '@/components/Toast';
 
 export default function CartPage() {
+  const toast = useToast();
   const [cart, setCart] = useState<CartItem[]>([]);
 
   useEffect(() => {
@@ -23,11 +25,13 @@ export default function CartPage() {
   };
 
   const remove = (idx: number) => {
+    const name = cart[idx]?.name || 'Item';
     if (!confirm('Hapus item ini dari keranjang?')) return;
     const next = cart.filter((_, i) => i !== idx);
     setCart(next);
     saveCart(next);
     window.dispatchEvent(new Event('cart-updated'));
+    toast.success(`${name} dihapus dari keranjang`);
   };
 
   const total = cartTotal(cart);

@@ -100,7 +100,7 @@ export default function CheckoutPage() {
                   value={form.notes} onChange={handleChange}></textarea>
               </div>
               <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={loading}>
-                {loading ? <><span className="spinner"></span> Memproses...</> : 'BUAT PESANAN'}
+                {loading ? <><span className="spinner"></span> Sedang Membuat Pesanan...</> : 'BUAT PESANAN'}
               </button>
             </form>
 

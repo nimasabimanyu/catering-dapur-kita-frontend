@@ -60,7 +60,9 @@ export default function PaymentPage() {
       const result = reader.result as string;
       setProofFile(result);
       setProofPreview(result);
+       toast.success('Bukti pembayaran siap diupload');
     };
+
     reader.readAsDataURL(file);
   };
 
@@ -123,11 +125,21 @@ export default function PaymentPage() {
                           <div style={{ color: 'var(--text-muted)', marginTop: 8 }}>a/n Dapur Kita Catering</div>
                         </div>
                       ) : (
-                        <div style={{ textAlign: 'center' }}>
-                          <div style={{ width: 200, height: 200, background: 'var(--cream-dark)', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8 }}>
-                            QR Code Placeholder
+                       <div style={{ textAlign: 'center' }}>
+                          <img
+                            src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=DapurKita-Order${order.id}-${order.totalAmount}`}
+                            alt="QRIS Dapur Kita"
+                            style={{ width: 220, height: 220, margin: '0 auto', borderRadius: 8 }}
+                          />
+                          <div style={{ marginTop: 10, fontWeight: 700, color: 'var(--primary-dark)' }}>
+                            Dapur Kita Catering
                           </div>
-                          <div style={{ marginTop: 8, color: 'var(--text-muted)' }}>Scan dengan aplikasi mobile banking</div>
+                          <div style={{ marginTop: 4, color: 'var(--text-muted)', fontSize: 13 }}>
+                            Scan dengan aplikasi mobile banking / e-wallet
+                          </div>
+                          <div style={{ marginTop: 8, fontSize: 18, fontWeight: 800, color: 'var(--primary)' }}>
+                            {formatRupiah(order.totalAmount)}
+                          </div>
                         </div>
                       )}
                     </div>
@@ -142,7 +154,7 @@ export default function PaymentPage() {
                 )}
 
                 <button className="btn btn-primary btn-block btn-lg" onClick={handleSubmit} disabled={submitting}>
-                  {submitting ? <><span className="spinner"></span> Memproses...</> : '✅ KONFIRMASI PEMBAYARAN'}
+                 {submitting ? <><span className="spinner"></span> Sedang Mengupload Bukti...</> : '✅ KONFIRMASI PEMBAYARAN'}
                 </button>
               </div>
 

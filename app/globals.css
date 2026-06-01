@@ -1622,3 +1622,91 @@ textarea.form-input { resize: vertical; min-height: 80px; }
   display: block;
   margin-bottom: 2px;
 }
+
+/* ===== ORDER PROGRESS TIMELINE ===== */
+.order-progress {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 20px 0;
+  padding: 10px 4px;
+  overflow-x: auto;
+}
+.op-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 64px;
+}
+.op-line {
+  position: absolute;
+  top: 24px;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: #d9c4a3;
+  z-index: 0;
+}
+.op-line-done { background: #8b5a2b; }
+.op-circle {
+  position: relative;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e3d2b4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  border: 3px solid #d9c4a3;
+  transition: all 0.3s;
+  filter: grayscale(0.4);
+  opacity: 0.6;
+}
+.op-circle-done {
+  background: linear-gradient(135deg, #8b5a2b 0%, #c8985a 100%);
+  border-color: #8b5a2b;
+  filter: none;
+  opacity: 1;
+}
+.op-circle-active {
+  box-shadow: 0 0 0 4px rgba(200,152,90,0.35);
+  transform: scale(1.1);
+}
+.op-label {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a8967c;
+  text-align: center;
+}
+.op-label-done { color: #5c3a1b; }
+.order-progress-admin .op-circle-done {
+  background: linear-gradient(135deg, #5c3a1b 0%, #8b5a2b 100%);
+}
+.order-progress-admin .op-circle-active {
+  box-shadow: 0 0 0 4px rgba(92,58,27,0.3);
+}
+.order-cancelled-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(192,57,43,0.08);
+  border: 1px solid rgba(192,57,43,0.25);
+  border-left: 4px solid #c0392b;
+  color: #c0392b;
+  font-weight: 600;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+@media (max-width: 640px) {
+  .op-circle { width: 40px; height: 40px; font-size: 16px; }
+  .op-line { top: 20px; }
+  .op-label { font-size: 10px; }
+  .op-step { min-width: 54px; }
+}

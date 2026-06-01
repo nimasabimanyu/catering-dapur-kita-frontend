@@ -8,6 +8,7 @@ import AuthGuard from '@/components/AuthGuard';
 import { api } from '@/lib/api';
 import { formatRupiah, formatDate, statusLabel, statusBadge } from '@/lib/helpers';
 import { useToast } from '@/components/Toast';
+import OrderProgress from '@/components/OrderProgress';
 
 interface Order {
   id: number;
@@ -37,12 +38,13 @@ export default function OrdersPage() {
 
   const handleCancel = async (id: number) => {
     if (!confirm('Yakin batalkan pesanan? Stok akan dikembalikan.')) return;
+    toast.info('Sedang membatalkan pesanan...');
     try {
       await api.delete(`/orders/${id}`);
       toast.success('Pesanan dibatalkan');
       load();
     } catch (err: any) {
-      toast.error(err.message);
+      toast.error(err.message || 'Gagal membatalkan pesanan');
     }
   };
 
@@ -78,6 +80,10 @@ export default function OrdersPage() {
                     </div>
                     <span className={`badge badge-${statusBadge(o.status)}`}>{statusLabel(o.status)}</span>
                   </div>
+
+                  {/* TIMELINE PROGRESS USER */}
+                  <OrderProgress status={o.status} variant="user" />
+
                   <div style={{ background: 'rgba(140,100,60,0.05)', padding: 10, borderRadius: 8, margin: '10px 0', fontSize: 13 }}>
                     {o.items.map((i) => (
                       <div key={i.id} style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -101,7 +107,7 @@ export default function OrdersPage() {
                       <Link href={`/payment/${o.id}`} className="btn btn-primary btn-sm">💳 BAYAR SEKARANG</Link>
                     )}
                     {(o.status === 'PAID' || o.status === 'DELIVERING' || o.status === 'DELIVERED' || o.status === 'COMPLETED') && (
-                      <Link href={`/receipt/${o.id}`} className="btn btn-receipt btn-sm">🧾 Lihat Struk</Link>
+                      <Link href={`/receipt/${o.id}`} target="_blank" className="btn btn-receipt btn-sm">🧾 Lihat Struk</Link>
                     )}
                   </div>
                 </div>

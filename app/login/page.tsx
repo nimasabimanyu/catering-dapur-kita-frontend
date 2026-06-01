@@ -111,7 +111,7 @@ export default function LoginPage() {
                   </div>
                 </div>
                 <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
-                  {loading ? <><span className="spinner"></span> Loading...</> : 'LOGIN'}
+                  {loading ? <><span className="spinner"></span> Sedang Login...</> : 'LOGIN'}
                 </button>
               </form>
               <div className="auth-footer">

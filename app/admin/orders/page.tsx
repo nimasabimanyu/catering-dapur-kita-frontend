@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { api } from '@/lib/api';
 import { formatRupiah, formatDate, statusLabel, statusBadge } from '@/lib/helpers';
 import { useToast } from '@/components/Toast';
+import OrderProgress from '@/components/OrderProgress';
 
 const FILTERS = [
   { label: 'Semua', value: '' },
@@ -60,7 +61,6 @@ export default function AdminOrdersPage() {
     } catch (e: any) { toast.error(e.message); }
   };
 
-  // Tombol "Lihat Bukti" reusable — muncul kalau ada paymentProof
   const ProofButton = ({ order }: { order: any }) =>
     order.paymentProof ? (
       <button className="btn btn-sm btn-secondary" onClick={() => setProofModal(order)}>
@@ -77,7 +77,6 @@ export default function AdminOrdersPage() {
         <p>Konfirmasi, verifikasi, kirim, atau tolak & hapus pesanan</p>
       </div>
       <div className="page-content">
-        {/* Filter bar */}
         <div className="filter-bar" style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
           {FILTERS.map((f) => (
             <button
@@ -111,6 +110,9 @@ export default function AdminOrdersPage() {
                   <span className={`badge badge-${statusBadge(o.status)}`}>{statusLabel(o.status)}</span>
                 </div>
 
+                {/* TIMELINE PROGRESS ADMIN */}
+                <OrderProgress status={o.status} variant="admin" />
+
                 <div style={{ background: 'rgba(140,100,60,0.05)', padding: 10, borderRadius: 8, margin: '10px 0', fontSize: 13 }}>
                   {o.items.map((i: any) => (
                     <div key={i.id} style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -129,7 +131,6 @@ export default function AdminOrdersPage() {
                   {o.paymentMethod ? ` | 💳 ${o.paymentMethod}` : ''}
                 </div>
 
-                {/* Admin action buttons */}
                 <div className="admin-actions">
                   {o.status === 'PENDING' && (
                     <>
@@ -153,21 +154,21 @@ export default function AdminOrdersPage() {
                   {o.status === 'PAID' && (
                     <>
                       <ProofButton order={o} />
-                      <Link href={`/receipt/${o.id}`} className="btn btn-sm btn-receipt">🧾 Struk</Link>
+                      <Link href={`/receipt/${o.id}`} target="_blank" className="btn btn-sm btn-receipt">🧾 Struk</Link>
                       <button className="btn btn-sm btn-primary" onClick={() => act(o.id, 'deliver')}>🚚 Kirim Pesanan</button>
                     </>
                   )}
                   {o.status === 'DELIVERING' && (
                     <>
                       <ProofButton order={o} />
-                      <Link href={`/receipt/${o.id}`} className="btn btn-sm btn-receipt">🧾 Struk</Link>
+                      <Link href={`/receipt/${o.id}`} target="_blank" className="btn btn-sm btn-receipt">🧾 Struk</Link>
                       <button className="btn btn-sm btn-success" onClick={() => act(o.id, 'complete')}>🎉 Tandai Sampai</button>
                     </>
                   )}
                   {(o.status === 'DELIVERED' || o.status === 'COMPLETED') && (
                     <>
                       <ProofButton order={o} />
-                      <Link href={`/receipt/${o.id}`} className="btn btn-sm btn-receipt">🧾 Struk</Link>
+                      <Link href={`/receipt/${o.id}`} target="_blank" className="btn btn-sm btn-receipt">🧾 Struk</Link>
                       <span style={{ fontSize: 12, color: 'var(--success)', alignSelf: 'center' }}>Selesai ✅</span>
                     </>
                   )}
@@ -185,7 +186,6 @@ export default function AdminOrdersPage() {
         )}
       </div>
 
-      {/* Modal Bukti Bayar */}
       <div className={`modal-overlay${proofModal ? ' active' : ''}`} onClick={(e) => { if (e.target === e.currentTarget) setProofModal(null); }}>
         <div className="modal">
           <div className="modal-header">
