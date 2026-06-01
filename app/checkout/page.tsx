@@ -31,7 +31,7 @@ export default function CheckoutPage() {
       return;
     }
     setCart(c);
-  }, [router, toast]);
+  }, []);
 
   const total = cartTotal(cart);
 

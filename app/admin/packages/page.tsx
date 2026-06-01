@@ -47,7 +47,7 @@ export default function AdminPackagesPage() {
     const payload = { ...form, price: parseInt(form.price), stock: parseInt(form.stock), categoryId: parseInt(form.categoryId) };
     try {
       if (editing) {
-        await api.patch(`/packages/${editing.id}`, payload);
+        await api.put(`/packages/${editing.id}`, payload);
         toast.success('Paket diupdate');
       } else {
         await api.post('/packages', payload);
@@ -70,7 +70,7 @@ export default function AdminPackagesPage() {
 
   const toggleActive = async (p: Pkg) => {
     try {
-      await api.patch(`/packages/${p.id}`, { isActive: !p.isActive });
+      await api.put(`/packages/${p.id}`, { isActive: !p.isActive });
       toast.success(p.isActive ? 'Paket dinonaktifkan' : 'Paket diaktifkan');
       load();
     } catch (e: any) { toast.error(e.message); }
@@ -95,24 +95,29 @@ export default function AdminPackagesPage() {
           <div className="table-wrap">
             <table className="data-table">
               <thead><tr><th>Paket</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead>
-              <tbody>
+             <tbody>
                 {list.map((p) => (
                   <tr key={p.id}>
                     <td>
-                      <strong style={{ display: 'block' }}>{p.name}</strong>
-                      <small style={{ color: 'var(--text-muted)' }}>{p.description.slice(0, 50)}{p.description.length > 50 ? '...' : ''}</small>
+                      <strong style={{ display: 'block', color: '#3d2817' }}>{p.name}</strong>
+                      <small style={{ color: '#6b5443' }}>
+                        {p.description?.slice(0, 50)}{p.description?.length > 50 ? '...' : ''}
+                      </small>
                     </td>
-                    <td>{p.category?.name || '-'}</td>
-                    <td><strong>{formatRupiah(p.price)}</strong></td>
-                    <td>{p.stock}</td>
+                    <td style={{ color: '#3d2817' }}>{p.category?.name || '-'}</td>
+                    <td style={{ color: '#3d2817' }}><strong>{formatRupiah(p.price)}</strong></td>
+                    <td style={{ color: '#3d2817' }}>{p.stock}</td>
                     <td>
-                      <button className={`btn btn-sm ${p.isActive ? 'btn-success' : 'btn-secondary'}`} onClick={() => toggleActive(p)}>
-                        {p.isActive ? '✅ Aktif' : '❌ Nonaktif'}
+                      <button
+                        className={`btn btn-sm ${p.isActive ? 'btn-success' : 'btn-secondary'}`}
+                        onClick={() => toggleActive(p)}
+                      >
+                        {p.isActive ? '✅ AKTIF' : '❌ NONAKTIF'}
                       </button>
                     </td>
                     <td>
                       <div style={{ display: 'flex', gap: 6 }}>
-                        <button className="btn btn-sm btn-secondary" onClick={() => openEdit(p)}>✏️ Edit</button>
+                        <button className="btn btn-sm btn-secondary" onClick={() => openEdit(p)}>✏️</button>
                         <button className="btn btn-sm btn-danger" onClick={() => handleDelete(p.id, p.name)}>🗑️</button>
                       </div>
                     </td>

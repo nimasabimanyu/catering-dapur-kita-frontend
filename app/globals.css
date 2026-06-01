@@ -1523,3 +1523,102 @@ body.auth-page {
 
 /* Textarea in form-input */
 textarea.form-input { resize: vertical; min-height: 80px; }
+
+/* ===== FIX KONTRAS TABEL ADMIN ===== */
+.data-table {
+  color: #3d2817;
+}
+.data-table th {
+  color: #3d2817 !important;
+  font-weight: 700;
+}
+.data-table td {
+  color: #3d2817;
+}
+.data-table td strong { color: #3d2817; }
+.data-table small { color: #6b5443; }
+
+/* Pastikan teks di page-content tidak pudar */
+.page-content { color: #3d2817; }
+
+/* Toast lebih jelas & kontras tinggi */
+.toast {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 16px 22px;
+  min-width: 300px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.toast-success { background: #f0fff4; border-left-color: #27ae60; color: #1a5c34; }
+.toast-error   { background: #fff5f5; border-left-color: #c0392b; color: #8b1a1a; }
+.toast-warning { background: #fffbf0; border-left-color: #e67e22; color: #8a5012; }
+.toast-info    { background: #f0f8ff; border-left-color: #2980b9; color: #1a4971; }
+
+/* ============================================
+   FIX FINAL — TOMBOL & TEKS ADMIN JELAS
+   ============================================ */
+
+/* Tombol Edit (✏️) — dulu krem di krem, sekarang coklat jelas */
+.data-table .btn-secondary,
+.btn-secondary {
+  background: #8b5a2b !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 600;
+}
+.btn-secondary:hover {
+  background: #6d4520 !important;
+}
+
+/* Tombol Hapus tetap merah jelas */
+.btn-danger {
+  background: #c0392b !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 600;
+}
+.btn-danger:hover { background: #a02d22 !important; }
+
+/* Tombol Aktif/Sukses */
+.btn-success {
+  background: #27ae60 !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 600;
+}
+
+/* Tombol aksi kecil — kasih ukuran & jarak yang enak */
+.data-table .btn-sm {
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+/* Teks tabel admin — semua coklat gelap, kebaca jelas */
+.data-table td,
+.data-table th { color: #2d1810 !important; }
+.data-table strong { color: #2d1810 !important; font-weight: 700; }
+.data-table small { color: #5c4434 !important; }
+
+/* Baris tabel — garis pemisah lebih jelas + hover */
+.data-table tr { border-bottom: 1px solid #e0d2bb; }
+.data-table tbody tr:hover td { background: #f3e9d6; }
+.data-table td { padding: 16px 14px; }
+
+/* Header tabel — sedikit lebih tegas */
+.data-table th {
+  background: #ede0c8 !important;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  padding: 16px 14px;
+}
+
+/* Nama paket lebih menonjol */
+.data-table td strong:first-child {
+  font-size: 16px;
+  display: block;
+  margin-bottom: 2px;
+}

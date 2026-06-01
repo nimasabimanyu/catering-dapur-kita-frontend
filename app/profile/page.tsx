@@ -5,38 +5,19 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import AuthGuard from '@/components/AuthGuard';
 import { api } from '@/lib/api';
-import { getUser, saveAuth, getToken } from '@/lib/auth';
 import { useToast } from '@/components/Toast';
 
 export default function ProfilePage() {
   const toast = useToast();
   const [user, setUser] = useState<any>(null);
-  const [form, setForm] = useState({ fullName: '', phone: '', address: '' });
-  const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const u = getUser();
-    if (u) {
-      setUser(u);
-      setForm({ fullName: u.fullName || '', phone: u.phone || '', address: u.address || '' });
-    }
+    api.get('/auth/me')
+      .then(setUser)
+      .catch((e) => toast.error(e.message))
+      .finally(() => setLoading(false));
   }, []);
-
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSaving(true);
-    try {
-      const updated: any = await api.patch(`/users/${user.id}`, form);
-      const token = getToken();
-      if (token) saveAuth(token, updated);
-      setUser(updated);
-      toast.success('Profil berhasil diupdate');
-    } catch (err: any) {
-      toast.error(err.message);
-    } finally {
-      setSaving(false);
-    }
-  };
 
   return (
     <AuthGuard>
@@ -44,34 +25,28 @@ export default function ProfilePage() {
       <div className="container">
         <div className="page-header">
           <h1>Profil Saya</h1>
-          <p>Update informasi profil kamu</p>
+          <p>Informasi akun kamu</p>
         </div>
         <div className="page-content">
-          {user && (
-            <form onSubmit={handleSave} className="card" style={{ maxWidth: 600, margin: '0 auto' }}>
-              <div className="form-group">
-                <label className="form-label">Email</label>
-                <input className="form-input" value={user.email} disabled />
-              </div>
+          {loading ? (
+            <div className="loading"><span className="spinner"></span>Memuat...</div>
+          ) : user ? (
+            <div className="card" style={{ maxWidth: 600, margin: '0 auto' }}>
               <div className="form-group">
                 <label className="form-label">Nama Lengkap</label>
-                <input className="form-input" value={form.fullName}
-                  onChange={(e) => setForm({ ...form, fullName: e.target.value })} required />
+                <input className="form-input" value={user.fullName || ''} disabled />
               </div>
               <div className="form-group">
-                <label className="form-label">No. Telepon</label>
-                <input className="form-input" value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                <label className="form-label">Email</label>
+                <input className="form-input" value={user.email || ''} disabled />
               </div>
               <div className="form-group">
-                <label className="form-label">Alamat</label>
-                <textarea className="form-input" rows={3} value={form.address}
-                  onChange={(e) => setForm({ ...form, address: e.target.value })}></textarea>
+                <label className="form-label">Role</label>
+                <input className="form-input" value={user.role || ''} disabled />
               </div>
-              <button type="submit" className="btn btn-primary btn-block" disabled={saving}>
-                {saving ? <><span className="spinner"></span> Menyimpan...</> : 'Simpan Perubahan'}
-              </button>
-            </form>
+            </div>
+          ) : (
+            <div className="empty-state"><h3>Gagal memuat profil</h3></div>
           )}
         </div>
       </div>

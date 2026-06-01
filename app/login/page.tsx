@@ -29,7 +29,7 @@ export default function LoginPage() {
     }
   }, [router]);
 
-  const handleLogin = async (e: React.FormEvent) => {
+ const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     try {
@@ -37,7 +37,7 @@ export default function LoginPage() {
       setPendingEmail(data.email);
       setOtpCode(data.otp);
       setStep('otp');
-      toast.success('Kode verifikasi telah dibuat');
+      toast.success('Kode verifikasi telah dibuat. Cek kode di bawah.');
     } catch (err: any) {
       toast.error(err.message || 'Login gagal');
     } finally {
@@ -51,10 +51,10 @@ export default function LoginPage() {
     try {
       const data: any = await api.post('/auth/verify-otp', { email: pendingEmail, otp: otpInput });
       saveAuth(data.access_token, data.user);
-      toast.success('Verifikasi berhasil!');
+      toast.success('Verifikasi berhasil! Selamat datang 🎉');
       setTimeout(() => {
         router.push(data.user.role === 'ADMIN' ? '/admin' : '/');
-      }, 600);
+      }, 2000);
     } catch (err: any) {
       toast.error(err.message || 'Kode OTP salah');
       setVerifying(false);

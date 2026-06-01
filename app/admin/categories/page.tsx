@@ -32,7 +32,7 @@ export default function AdminCategoriesPage() {
     setSaving(true);
     try {
       if (editing) {
-        await api.patch(`/categories/${editing.id}`, form);
+        await api.put(`/categories/${editing.id}`, form);
         toast.success('Kategori diupdate');
       } else {
         await api.post('/categories', form);

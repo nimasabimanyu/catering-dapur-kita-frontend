@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
-import { saveAuth, isLoggedIn } from '@/lib/auth';
+import { isLoggedIn } from '@/lib/auth';
 import { useToast } from '@/components/Toast';
 
 export default function RegisterPage() {
@@ -14,10 +14,9 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     fullName: '',
-    email:    '',
+    email: '',
     password: '',
-    phone:    '',
-    address:  '',
+    confirmPassword: '',
   });
 
   useEffect(() => {
@@ -30,13 +29,20 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (form.password !== form.confirmPassword) {
+      toast.error('Password dan konfirmasi tidak sama');
+      return;
+    }
     setLoading(true);
     try {
-      // ✅ DIPERBAIKI: /auth/register → /auth/signup
-      const data: any = await api.post('/auth/signup', form);
-      saveAuth(data.access_token, data.user);
-      toast.success('Registrasi berhasil! Selamat datang 🎉');
-      setTimeout(() => router.push('/'), 1500);
+      await api.post('/auth/signup', {
+        fullName: form.fullName,
+        email: form.email,
+        password: form.password,
+        confirmPassword: form.confirmPassword,
+      });
+      toast.success('Registrasi berhasil! Silakan login dengan akun barumu 🎉');
+      setTimeout(() => router.push('/login'), 2500);
     } catch (err: any) {
       toast.error(err.message || 'Registrasi gagal, coba lagi');
       setLoading(false);
@@ -81,22 +87,17 @@ export default function RegisterPage() {
                 required minLength={6} />
             </div>
             <div className="form-group">
-              <label className="form-label">No. Telepon</label>
-              <input className="form-input" type="tel" name="phone"
-                placeholder="08xxxxxxxxxx"
-                value={form.phone} onChange={handleChange} />
-            </div>
-            <div className="form-group">
-              <label className="form-label">Alamat</label>
-              <input className="form-input" type="text" name="address"
-                placeholder="Alamat lengkap"
-                value={form.address} onChange={handleChange} />
+              <label className="form-label">Konfirmasi Password *</label>
+              <input className="form-input" type="password" name="confirmPassword"
+                placeholder="Ketik ulang password"
+                value={form.confirmPassword} onChange={handleChange}
+                required minLength={6} />
             </div>
 
             <button type="submit" className="btn btn-primary btn-block"
               disabled={loading}>
               {loading
-                ? <><span className="spinner"></span> Mendaftarkan...</>
+                ? <><span className="spinner"></span> Sedang Mendaftar...</>
                 : 'DAFTAR SEKARANG'}
             </button>
           </form>

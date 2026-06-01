@@ -60,6 +60,14 @@ export default function AdminOrdersPage() {
     } catch (e: any) { toast.error(e.message); }
   };
 
+  // Tombol "Lihat Bukti" reusable — muncul kalau ada paymentProof
+  const ProofButton = ({ order }: { order: any }) =>
+    order.paymentProof ? (
+      <button className="btn btn-sm btn-secondary" onClick={() => setProofModal(order)}>
+        👁️ Lihat Bukti
+      </button>
+    ) : null;
+
   const orders = filter ? allOrders.filter((o) => o.status === filter) : allOrders;
 
   return (
@@ -137,33 +145,35 @@ export default function AdminOrdersPage() {
                   )}
                   {o.status === 'PAYMENT_REVIEW' && (
                     <>
-                      {o.paymentProof && (
-                        <button className="btn btn-sm btn-secondary" onClick={() => setProofModal(o)}>👁️ Lihat Bukti</button>
-                      )}
+                      <ProofButton order={o} />
                       <button className="btn btn-sm btn-success" onClick={() => act(o.id, 'verify-payment')}>💰 Verifikasi Bayar</button>
                       <button className="btn btn-sm btn-danger" onClick={() => reject(o.id)}>❌ Tolak</button>
                     </>
                   )}
                   {o.status === 'PAID' && (
                     <>
+                      <ProofButton order={o} />
                       <Link href={`/receipt/${o.id}`} className="btn btn-sm btn-receipt">🧾 Struk</Link>
                       <button className="btn btn-sm btn-primary" onClick={() => act(o.id, 'deliver')}>🚚 Kirim Pesanan</button>
                     </>
                   )}
                   {o.status === 'DELIVERING' && (
                     <>
+                      <ProofButton order={o} />
                       <Link href={`/receipt/${o.id}`} className="btn btn-sm btn-receipt">🧾 Struk</Link>
                       <button className="btn btn-sm btn-success" onClick={() => act(o.id, 'complete')}>🎉 Tandai Sampai</button>
                     </>
                   )}
                   {(o.status === 'DELIVERED' || o.status === 'COMPLETED') && (
                     <>
+                      <ProofButton order={o} />
                       <Link href={`/receipt/${o.id}`} className="btn btn-sm btn-receipt">🧾 Struk</Link>
                       <span style={{ fontSize: 12, color: 'var(--success)', alignSelf: 'center' }}>Selesai ✅</span>
                     </>
                   )}
                   {o.status === 'CANCELLED' && (
                     <>
+                      <ProofButton order={o} />
                       <button className="btn btn-sm btn-danger" onClick={() => permDelete(o.id)}>🗑️ Hapus Permanen</button>
                       <span style={{ fontSize: 12, color: 'var(--text-muted)', alignSelf: 'center' }}>Dibatalkan</span>
                     </>
@@ -184,8 +194,12 @@ export default function AdminOrdersPage() {
           </div>
           {proofModal && (
             <div style={{ textAlign: 'center' }}>
-              <img src={proofModal.paymentProof} alt="Bukti" style={{ maxWidth: '100%', borderRadius: 8 }} />
-              <div style={{ marginTop: 12, color: 'var(--text-medium)' }}>Metode: {proofModal.paymentMethod}</div>
+              {proofModal.paymentProof ? (
+                <img src={proofModal.paymentProof} alt="Bukti" style={{ maxWidth: '100%', borderRadius: 8 }} />
+              ) : (
+                <p style={{ color: 'var(--text-medium)' }}>Tidak ada bukti transfer (kemungkinan COD)</p>
+              )}
+              <div style={{ marginTop: 12, color: 'var(--text-medium)' }}>Metode: {proofModal.paymentMethod || '-'}</div>
             </div>
           )}
         </div>
